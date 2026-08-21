@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Benchmark Komputer Baru</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --gd:#1B5E20;--gm:#2E7D32;--gl:#4CAF50;--gp:#E8F5E9;--g5:#F1F8E9;
+  --gold:#F9A825;--goldp:#FFF8E1;--goldd:#F57F17;
+  --red:#C62828;--redp:#FFEBEE;
+  --amber:#E65100;--amberp:#FFF3E0;
+  --blue:#0D47A1;--bluep:#E3F2FD;
+  --gray:#616161;--grayp:#F5F5F5;
+  --txt:#1A2310;--txts:#4A5568;--txtm:#718096;
+  --bg:#F7F9F4;--wh:#FFFFFF;--bdr:#D1E8CC;
+  --r:12px;--rs:8px
+}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:14px;margin:0}
+.hdr{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 55%,#388E3C 100%);color:#fff;box-shadow:0 4px 24px rgba(27,94,32,.4);padding:16px 24px}
+.hdr h1{font-size:17px;font-weight:800;margin:0}
+.hdr p{font-size:12px;opacity:.8;margin:3px 0 0}
+.tabs{display:flex;gap:0;background:rgba(0,0,0,.15);padding:0 20px}
+.tab{padding:11px 18px;font-size:12.5px;font-weight:700;border:none;background:transparent;color:rgba(255,255,255,.65);cursor:pointer;border-bottom:3px solid transparent}
+.tab.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.08)}
+.main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.pg{display:none}.pg.active{display:block}
+.card{background:var(--wh);border:1px solid var(--bdr);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card h2{font-size:14px;font-weight:800;color:var(--gd);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card .sub{font-size:11.5px;color:var(--txtm);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--txts);margin-bottom:4px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bdr);border-radius:var(--rs);font-family:inherit;font-size:13px;background:var(--wh);color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gl);outline-offset:1px}
+textarea{resize:vertical;min-height:50px}
+.fld{margin-bottom:10px}
+.chk-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.chk-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--txtm);padding:6px 8px;border-bottom:2px solid var(--bdr)}
+.chk-table td{padding:8px;border-bottom:1px solid var(--g5);vertical-align:middle}
+.chk-table tr:last-child td{border-bottom:none}
+.item-name{font-weight:700;color:var(--txt)}
+.item-hint{font-size:10.5px;color:var(--txtm);font-weight:400}
+.status-grp{display:flex;gap:5px}
+.status-btn{border:1.5px solid var(--bdr);background:var(--wh);color:var(--txts);font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.status-btn[data-v="OK"].sel{background:var(--gp);border-color:var(--gl);color:var(--gd)}
+.status-btn[data-v="NOTOK"].sel{background:var(--redp);border-color:var(--red);color:var(--red)}
+.status-btn[data-v="NA"].sel{background:var(--grayp);border-color:var(--gray);color:var(--gray)}
+.note-inp{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:6px;font-size:12px}
+.spec-row td{padding:6px 8px}
+.btnbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{font-family:inherit;font-size:13px;font-weight:700;padding:10px 18px;border-radius:var(--rs);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--gd);color:#fff}
+.btn-primary:hover{background:var(--gm)}
+.btn-outline{background:var(--wh);color:var(--txts);border:1.5px solid var(--bdr)}
+.btn-outline:hover{background:var(--g5)}
+.btn-gold{background:var(--gold);color:#4E2800}
+.btn-gold:hover{background:var(--goldd);color:#fff}
+.concl-grp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.concl-btn{flex:1;min-width:140px;border:1.5px solid var(--bdr);background:var(--wh);padding:12px;border-radius:var(--rs);cursor:pointer;text-align:center;font-weight:800;font-size:12.5px;color:var(--txts)}
+.concl-btn[data-v="LULUS"].sel{background:var(--gp);border-color:var(--gl);color:var(--gd)}
+.concl-btn[data-v="TINDAKLANJUT"].sel{background:var(--amberp);border-color:var(--amber);color:var(--amber)}
+.concl-btn[data-v="GAGAL"].sel{background:var(--redp);border-color:var(--red);color:var(--red)}
+canvas{border:1.5px dashed var(--bdr);border-radius:var(--rs);background:#fff;touch-action:none;width:100%;max-width:360px;height:140px;display:block}
+.sig-wrap{display:flex;flex-direction:column;gap:8px}
+.badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px}
+.b-ok{background:var(--gp);color:var(--gd)}
+.b-notok{background:var(--redp);color:var(--red)}
+.b-tl{background:var(--amberp);color:var(--amber)}
+.b-na{background:var(--grayp);color:var(--gray)}
+table.hist{width:100%;border-collapse:collapse;font-size:12.5px}
+table.hist th{text-align:left;font-size:10.5px;text-transform:uppercase;color:var(--txtm);padding:8px;border-bottom:2px solid var(--bdr)}
+table.hist td{padding:8px;border-bottom:1px solid var(--g5)}
+table.hist tr:hover td{background:var(--g5)}
+.hist-actions{display:flex;gap:6px}
+.icon-btn{background:none;border:1px solid var(--bdr);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;color:var(--txts)}
+.icon-btn:hover{background:var(--g5)}
+.icon-btn.danger{color:var(--red);border-color:var(--redp)}
+.empty{text-align:center;padding:36px 16px;color:var(--txtm);font-size:12.5px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:999;display:none}
+.req{color:var(--red)}
+.view-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:998;overflow:auto;padding:24px 12px}
+.view-modal{background:#fff;border-radius:var(--r);max-width:720px;width:100%;padding:22px;margin-top:20px}
+.view-modal h3{margin:0 0 2px;font-size:15px;color:var(--gd)}
+.view-modal .close{float:right;background:none;border:none;font-size:18px;cursor:pointer;color:var(--txtm)}
+.vsec{margin-top:14px}
+.vsec h4{font-size:11.5px;text-transform:uppercase;color:var(--txtm);margin:0 0 6px;border-bottom:1px solid var(--bdr);padding-bottom:4px}
+.vrow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dotted var(--g5)}
+.vrow .l{color:var(--txts)}
+.vrow .r{font-weight:600;text-align:right}
+#printArea{display:none}
+.print-doc{max-width:760px;margin:0 auto}
+.print-hdr{border-bottom:3px solid #1B5E20;padding-bottom:10px;margin-bottom:16px}
+.print-hdr .co{font-size:11px;color:#4A5568;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.print-hdr h1{font-size:18px;margin:2px 0;color:#1B5E20}
+.print-hdr .meta{font-size:11px;color:#718096}
+.print-page{page-break-after:always;padding-top:10px}
+.print-page:last-child{page-break-after:auto}
+.print-sign{margin-top:30px;display:flex;justify-content:flex-end}
+.print-sign .box{text-align:center;width:220px}
+.print-sign img{max-width:180px;max-height:80px;display:block;margin:0 auto 4px}
+.print-sign .line{border-top:1px solid #333;margin-top:50px;padding-top:4px;font-size:11px}
+.rekap-table{width:100%;border-collapse:collapse;font-size:10.5px}
+.rekap-table th,.rekap-table td{border:1px solid #999;padding:5px 6px;text-align:left}
+.rekap-table th{background:#E8F5E9}
+@media print{
+  .tabs,.btnbar,.hactions,.hist-actions,.view-modal-bg,.toast{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #999}
+  body.printing-record>*:not(#printArea){display:none!important}
+  body.printing-record #printArea{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Form Benchmark Komputer Baru</h1>
+  <p>QC Hardware &amp; Software sebelum unit diserahkan ke user — IT Operations</p>
+</div>
+<div class="tabs">
+  <button class="tab active" data-tab="form" onclick="switchTab('form')">Form Baru</button>
+  <button class="tab" data-tab="hist" onclick="switchTab('hist')">Riwayat (<span id="histCount">0</span>)</button>
+</div>
+
+<div class="main">
+
+  <!-- ===================== FORM PAGE ===================== -->
+  <div class="pg active" id="pg-form">
+
+    <div class="card">
+      <h2>Informasi Umum</h2>
+      <p class="sub">Diisi oleh teknisi yang melakukan pengecekan</p>
+      <div class="grid">
+        <div class="fld"><label>Nama Teknisi <span class="req">*</span></label><input type="text" id="f-tech" placeholder="Nama lengkap"></div>
+        <div class="fld"><label>Tanggal Pemeriksaan <span class="req">*</span></label><input type="date" id="f-date"></div>
+        <div class="fld"><label>Tipe Device</label>
+          <select id="f-type"><option>Desktop</option><option>Laptop</option><option>All-in-One</option></select>
+        </div>
+        <div class="fld"><label>Nama PC / Asset Tag <span class="req">*</span></label><input type="text" id="f-pcname" placeholder="mis. D0011234-PC"></div>
+        <div class="fld"><label>Divisi / Departemen</label><input type="text" id="f-divisi" placeholder="mis. Finance, Poultry Commercial"></div>
+        <div class="fld"><label>Lokasi / Site</label><input type="text" id="f-lokasi" placeholder="mis. HO Jakarta, Region DIY"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Hardware — Spesifikasi</h2>
+      <p class="sub">Isi spesifikasi unit sesuai fisik/BIOS</p>
+      <div class="grid">
+        <div class="fld"><label>Merk &amp; Model</label><input type="text" id="s-model" placeholder="mis. Lenovo ThinkCentre M70q"></div>
+        <div class="fld"><label>Serial Number</label><input type="text" id="s-sn" placeholder="S/N unit"></div>
+        <div class="fld"><label>Processor</label><input type="text" id="s-cpu" placeholder="mis. Intel Core i5-12400"></div>
+        <div class="fld"><label>RAM</label><input type="text" id="s-ram" placeholder="mis. 8 GB"></div>
+        <div class="fld"><label>Storage</label><input type="text" id="s-storage" placeholder="mis. SSD 256 GB"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Hardware — Kondisi Fisik &amp; Fungsi</h2>
+      <p class="sub">Klik status untuk tiap komponen. Isi catatan bila ada temuan.</p>
+      <table class="chk-table" id="hw-table"></table>
+    </div>
+
+    <div class="card">
+      <h2>Software</h2>
+      <p class="sub">Pengecekan aplikasi wajib pada unit baru</p>
+      <table class="chk-table" id="sw-table"></table>
+      <div class="btnbar" style="margin-top:10px">
+        <button class="btn-outline btn" onclick="addSwRow()">+ Tambah Software Lain</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kesimpulan</h2>
+      <div class="concl-grp" id="concl-grp">
+        <button class="concl-btn" data-v="LULUS" onclick="setConcl('LULUS')">✓ Lulus — Siap Diserahkan</button>
+        <button class="concl-btn" data-v="TINDAKLANJUT" onclick="setConcl('TINDAKLANJUT')">⚠ Perlu Tindak Lanjut</button>
+        <button class="concl-btn" data-v="GAGAL" onclick="setConcl('GAGAL')">✕ Tidak Lulus</button>
+      </div>
+      <div class="fld"><label>Catatan Tambahan</label><textarea id="f-notes" placeholder="Catatan umum, part yang perlu diganti, dsb."></textarea></div>
+      <div class="grid">
+        <div class="fld sig-wrap">
+          <label>Tanda Tangan Teknisi</label>
+          <canvas id="sigPad" width="360" height="140"></canvas>
+          <div class="btnbar"><button class="btn-outline btn" style="padding:6px 12px;font-size:11.5px" onclick="clearSig()">Hapus Tanda Tangan</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btnbar">
+      <button class="btn btn-primary" onclick="saveRecord()">💾 Simpan Benchmark</button>
+      <button class="btn btn-outline" onclick="resetForm(true)">Reset Form</button>
+    </div>
+  </div>
+
+  <!-- ===================== HISTORY PAGE ===================== -->
+  <div class="pg" id="pg-hist">
+    <div class="card">
+      <h2>Riwayat Benchmark</h2>
+      <p class="sub">Semua data tersimpan otomatis di browser ini (localStorage)</p>
+      <div class="btnbar" style="margin-bottom:12px">
+        <button class="btn btn-gold" onclick="exportExcel()">📊 Export Excel (.xlsx)</button>
+        <button class="btn btn-outline" onclick="exportRekapPdf()">🖨 Export PDF (Rekap Semua)</button>
+        <button class="btn btn-outline" onclick="exportCsv()">⬇ Export CSV</button>
+      </div>
+      <div id="histWrap"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="view-modal-bg" id="viewModalBg" onclick="if(event.target===this)closeView()">
+  <div class="view-modal" id="viewModal"></div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+// ============================================================
+// DATA MODEL
+// ============================================================
+var HW_ITEMS=[
+  {key:'casing',name:'Casing / Chassis',hint:'Fisik luar, tidak retak/penyok'},
+  {key:'keyboard',name:'Keyboard',hint:'Semua tombol berfungsi'},
+  {key:'mouse',name:'Mouse / Touchpad',hint:''},
+  {key:'monitor',name:'Monitor / Layar',hint:'Tidak dead pixel/garis'},
+  {key:'usb',name:'Port USB',hint:'Semua port terdeteksi'},
+  {key:'lan',name:'Port LAN / RJ45',hint:''},
+  {key:'wifi',name:'WiFi / Network Adapter',hint:'Bisa connect'},
+  {key:'audio',name:'Audio / Speaker',hint:''},
+  {key:'webcam',name:'Webcam',hint:'Khusus laptop/AIO'},
+  {key:'battery',name:'Baterai',hint:'Khusus laptop — cek health'},
+  {key:'adapter',name:'Adaptor / Charger',hint:''}
+];
+var SW_ITEMS_DEFAULT=[
+  {key:'joindomain',name:'Join Domain',hint:'Terdaftar & login domain berhasil'},
+  {key:'sapgui',name:'SAP GUI',hint:'Terinstall & bisa login'},
+  {key:'teams',name:'Microsoft Teams',hint:'Terinstall & bisa login'},
+  {key:'o365',name:'Office 365',hint:'Aktivasi & login akun berhasil'},
+  {key:'sophos',name:'Antivirus Sophos',hint:'Terinstall, update, real-time protection ON'}
+];
+var swExtra=[]; // {key,name} untuk baris software tambahan yang user tambah manual
+var conclValue='';
+var STORAGE_KEY='itbenchmark_records';
+var COUNTER_KEY='itbenchmark_counter';
+
+function gc(){return document.getElementById.apply(document,arguments);} // shorthand not needed but harmless
+
+// ============================================================
+// RENDER CHECKLIST ROWS
+// ============================================================
+function statusGroup(prefix,key){
+  return `<div class="status-grp" data-key="${key}">
+    <button type="button" class="status-btn" data-v="OK" onclick="setStatus(this,'${prefix}','${key}')">OK</button>
+    <button type="button" class="status-btn" data-v="NOTOK" onclick="setStatus(this,'${prefix}','${key}')">Not OK</button>
+    <button type="button" class="status-btn" data-v="NA" onclick="setStatus(this,'${prefix}','${key}')">N/A</button>
+  </div>`;
+}
+function setStatus(btn,prefix,key){
+  var grp=btn.parentElement;
+  grp.querySelectorAll('.status-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  grp.setAttribute('data-val',btn.getAttribute('data-v'));
+}
+function renderHwTable(){
+  var t=document.getElementById('hw-table');
+  t.innerHTML='<tr><th style="width:34%">Komponen</th><th style="width:30%">Status</th><th>Catatan</th></tr>'+
+    HW_ITEMS.map(it=>`<tr data-hwkey="${it.key}">
+      <td><div class="item-name">${it.name}</div>${it.hint?'<div class="item-hint">'+it.hint+'</div>':''}</td>
+      <td>${statusGroup('hw',it.key)}</td>
+      <td><input class="note-inp" type="text" placeholder="Catatan (opsional)" data-notekey="${it.key}"></td>
+    </tr>`).join('');
+}
+function renderSwTable(){
+  var all=SW_ITEMS_DEFAULT.concat(swExtra);
+  var t=document.getElementById('sw-table');
+  t.innerHTML='<tr><th style="width:30%">Software</th><th style="width:24%">Status</th><th>Detail / Versi</th><th></th></tr>'+
+    all.map((it,idx)=>`<tr data-swkey="${it.key}">
+      <td><div class="item-name">${idx+1}. ${it.name}</div>${it.hint?'<div class="item-hint">'+it.hint+'</div>':''}</td>
+      <td>${statusGroup('sw',it.key)}</td>
+      <td><input class="note-inp" type="text" placeholder="mis. versi, detail" data-notekey="${it.key}"></td>
+      <td>${it.custom?`<button class="icon-btn danger" onclick="removeSwRow('${it.key}')">✕</button>`:''}</td>
+    </tr>`).join('');
+}
+function addSwRow(){
+  var name=prompt('Nama software tambahan:');
+  if(!name)return;
+  var key='custom_'+Date.now();
+  swExtra.push({key:key,name:name,hint:'',custom:true});
+  renderSwTable();
+}
+function removeSwRow(key){
+  swExtra=swExtra.filter(x=>x.key!==key);
+  renderSwTable();
+}
+function setConcl(v){
+  conclValue=v;
+  document.querySelectorAll('.concl-btn').forEach(b=>b.classList.toggle('sel',b.getAttribute('data-v')===v));
+}
+
+// ============================================================
+// SIGNATURE PAD
+// ============================================================
+var sigCanvas,sigCtx,sigDrawing=false,sigHasContent=false;
+function initSig(){
+  sigCanvas=document.getElementById('sigPad');
+  sigCtx=sigCanvas.getContext('2d');
+  sigCtx.strokeStyle='#1A2310';sigCtx.lineWidth=2;sigCtx.lineCap='round';
+  function pos(e){
+    var r=sigCanvas.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return{x:cx*(sigCanvas.width/r.width),y:cy*(sigCanvas.height/r.height)};
+  }
+  function start(e){sigDrawing=true;sigHasContent=true;var p=pos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);e.preventDefault();}
+  function move(e){if(!sigDrawing)return;var p=pos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();e.preventDefault();}
+  function end(){sigDrawing=false;}
+  sigCanvas.addEventListener('mousedown',start);
+  sigCanvas.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  sigCanvas.addEventListener('touchstart',start);
+  sigCanvas.addEventListener('touchmove',move);
+  sigCanvas.addEventListener('touchend',end);
+}
+function clearSig(){sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);sigHasContent=false;}
+
+// ============================================================
+// COLLECT / SAVE
+// ============================================================
+function collectChecklist(tableId){
+  var out=[];
+  document.querySelectorAll('#'+tableId+' tr[data-hwkey],#'+tableId+' tr[data-swkey]').forEach(row=>{
+    var key=row.getAttribute('data-hwkey')||row.getAttribute('data-swkey');
+    var grp=row.querySelector('.status-grp');
+    var note=row.querySelector('[data-notekey]');
+    out.push({key:key,status:grp.getAttribute('data-val')||'',note:note?note.value.trim():''});
+  });
+  return out;
+}
+function nextId(){
+  var n=parseInt(localStorage.getItem(COUNTER_KEY)||'0',10)+1;
+  localStorage.setItem(COUNTER_KEY,String(n));
+  var today=new Date();
+  var ymd=today.getFullYear()+String(today.getMonth()+1).padStart(2,'0')+String(today.getDate()).padStart(2,'0');
+  return 'BM-'+ymd+'-'+String(n).padStart(4,'0');
+}
+function getRecords(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch(e){return [];}
+}
+function setRecords(arr){localStorage.setItem(STORAGE_KEY,JSON.stringify(arr));}
+
+function saveRecord(){
+  var tech=document.getElementById('f-tech').value.trim();
+  var date=document.getElementById('f-date').value;
+  var pcname=document.getElementById('f-pcname').value.trim();
+  if(!tech||!date||!pcname){
+    showToast('Nama Teknisi, Tanggal, dan Nama PC wajib diisi',true);
+    return;
+  }
+  if(!conclValue){
+    showToast('Pilih Kesimpulan (Lulus / Perlu Tindak Lanjut / Tidak Lulus) dulu',true);
+    return;
+  }
+  var rec={
+    id:nextId(),
+    savedAt:new Date().toISOString(),
+    tech:tech,date:date,
+    type:document.getElementById('f-type').value,
+    pcname:pcname,
+    divisi:document.getElementById('f-divisi').value.trim(),
+    lokasi:document.getElementById('f-lokasi').value.trim(),
+    spec:{
+      model:document.getElementById('s-model').value.trim(),
+      sn:document.getElementById('s-sn').value.trim(),
+      cpu:document.getElementById('s-cpu').value.trim(),
+      ram:document.getElementById('s-ram').value.trim(),
+      storage:document.getElementById('s-storage').value.trim()
+    },
+    hw:collectChecklist('hw-table'),
+    swExtraDef:swExtra.map(x=>({key:x.key,name:x.name})),
+    sw:collectChecklist('sw-table'),
+    concl:conclValue,
+    notes:document.getElementById('f-notes').value.trim(),
+    sig:sigHasContent?sigCanvas.toDataURL('image/png'):''
+  };
+  var arr=getRecords();
+  arr.unshift(rec);
+  setRecords(arr);
+  showToast('Benchmark '+rec.id+' berhasil disimpan');
+  resetForm(false);
+  renderHistCount();
+}
+
+function resetForm(ask){
+  if(ask&&!confirm('Kosongkan form? Data yang belum disimpan akan hilang.'))return;
+  document.getElementById('f-tech').value='';
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('f-type').selectedIndex=0;
+  document.getElementById('f-pcname').value='';
+  document.getElementById('f-divisi').value='';
+  document.getElementById('f-lokasi').value='';
+  ['s-model','s-sn','s-cpu','s-ram','s-storage'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-notes').value='';
+  swExtra=[];
+  renderHwTable();renderSwTable();
+  conclValue='';
+  document.querySelectorAll('.concl-btn').forEach(b=>b.classList.remove('sel'));
+  clearSig();
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.getAttribute('data-tab')===name));
+  document.getElementById('pg-form').classList.toggle('active',name==='form');
+  document.getElementById('pg-hist').classList.toggle('active',name==='hist');
+  if(name==='hist')renderHist();
+}
+function statusLabel(v){
+  if(v==='OK')return '<span class="badge b-ok">OK</span>';
+  if(v==='NOTOK')return '<span class="badge b-notok">Not OK</span>';
+  if(v==='NA')return '<span class="badge b-na">N/A</span>';
+  return '<span class="badge b-na">—</span>';
+}
+function conclLabel(v){
+  if(v==='LULUS')return '<span class="badge b-ok">Lulus</span>';
+  if(v==='TINDAKLANJUT')return '<span class="badge b-tl">Tindak Lanjut</span>';
+  if(v==='GAGAL')return '<span class="badge b-notok">Tidak Lulus</span>';
+  return '—';
+}
+function renderHistCount(){
+  document.getElementById('histCount').textContent=getRecords().length;
+}
+function renderHist(){
+  var arr=getRecords();
+  renderHistCount();
+  var wrap=document.getElementById('histWrap');
+  if(!arr.length){wrap.innerHTML='<div class="empty">Belum ada data benchmark tersimpan.</div>';return;}
+  wrap.innerHTML=`<table class="hist"><tr><th>ID</th><th>Tanggal</th><th>Nama PC</th><th>Divisi</th><th>Teknisi</th><th>Kesimpulan</th><th></th></tr>`+
+    arr.map(r=>`<tr>
+      <td class="mono" style="font-size:11px">${r.id}</td>
+      <td>${r.date||'—'}</td>
+      <td style="font-weight:700">${r.pcname||'—'}</td>
+      <td>${r.divisi||'—'}</td>
+      <td>${r.tech||'—'}</td>
+      <td>${conclLabel(r.concl)}</td>
+      <td><div class="hist-actions">
+        <button class="icon-btn" onclick="viewRecord('${r.id}')">Lihat</button>
+        <button class="icon-btn" onclick="printSingleRecord('${r.id}')">PDF</button>
+        <button class="icon-btn danger" onclick="deleteRecord('${r.id}')">Hapus</button>
+      </div></td>
+    </tr>`).join('')+'</table>';
+}
+function deleteRecord(id){
+  if(!confirm('Hapus record '+id+'? Tindakan ini tidak bisa dibatalkan.'))return;
+  setRecords(getRecords().filter(r=>r.id!==id));
+  renderHist();
+}
+function findLabel(key,list1,list2){
+  var f=(list1||[]).find(x=>x.key===key);
+  if(f)return f.name;
+  f=(list2||[]).find(x=>x.key===key);
+  return f?f.name:key;
+}
+// Membangun HTML detail satu record — dipakai bersama oleh modal "Lihat" dan area cetak PDF,
+// supaya isinya selalu konsisten di kedua tempat.
+function buildRecordDetailHtml(rec){
+  var hwRows=rec.hw.map(h=>`<div class="vrow"><span class="l">${findLabel(h.key,HW_ITEMS)}</span><span class="r">${statusLabel(h.status)}${h.note?' — '+h.note:''}</span></div>`).join('');
+  var swAll=SW_ITEMS_DEFAULT.concat(rec.swExtraDef||[]);
+  var swRows=rec.sw.map(s=>`<div class="vrow"><span class="l">${findLabel(s.key,swAll)}</span><span class="r">${statusLabel(s.status)}${s.note?' — '+s.note:''}</span></div>`).join('');
+  return `
+    <h3>${rec.pcname} <span style="font-weight:400;font-size:12px;color:var(--txtm)">(${rec.id})</span></h3>
+    <p style="font-size:11.5px;color:var(--txtm);margin:0">Diperiksa oleh ${rec.tech} pada ${rec.date}</p>
+    <div class="vsec"><h4>Informasi Umum</h4>
+      <div class="vrow"><span class="l">Tipe Device</span><span class="r">${rec.type}</span></div>
+      <div class="vrow"><span class="l">Divisi</span><span class="r">${rec.divisi||'—'}</span></div>
+      <div class="vrow"><span class="l">Lokasi</span><span class="r">${rec.lokasi||'—'}</span></div>
+    </div>
+    <div class="vsec"><h4>Spesifikasi</h4>
+      <div class="vrow"><span class="l">Merk/Model</span><span class="r">${rec.spec.model||'—'}</span></div>
+      <div class="vrow"><span class="l">Serial Number</span><span class="r">${rec.spec.sn||'—'}</span></div>
+      <div class="vrow"><span class="l">Processor</span><span class="r">${rec.spec.cpu||'—'}</span></div>
+      <div class="vrow"><span class="l">RAM</span><span class="r">${rec.spec.ram||'—'}</span></div>
+      <div class="vrow"><span class="l">Storage</span><span class="r">${rec.spec.storage||'—'}</span></div>
+    </div>
+    <div class="vsec"><h4>Hardware — Kondisi Fisik &amp; Fungsi</h4>${hwRows}</div>
+    <div class="vsec"><h4>Software</h4>${swRows}</div>
+    <div class="vsec"><h4>Kesimpulan</h4>
+      <div class="vrow"><span class="l">Status Akhir</span><span class="r">${conclLabel(rec.concl)}</span></div>
+      ${rec.notes?'<div class="vrow"><span class="l">Catatan</span><span class="r">'+rec.notes+'</span></div>':''}
+    </div>
+    ${rec.sig?'<div class="print-sign"><div class="box"><img src="'+rec.sig+'"><div class="line">'+rec.tech+'</div></div></div>':''}
+  `;
+}
+function viewRecord(id){
+  var rec=getRecords().find(r=>r.id===id);
+  if(!rec)return;
+  var m=document.getElementById('viewModal');
+  m.innerHTML=`<button class="close" onclick="closeView()">✕</button>`+buildRecordDetailHtml(rec)+
+    `<div class="btnbar" style="margin-top:16px"><button class="btn btn-outline" onclick="printSingleRecord('${rec.id}')">🖨 Export PDF</button></div>`;
+  document.getElementById('viewModalBg').style.display='flex';
+}
+function closeView(){document.getElementById('viewModalBg').style.display='none';}
+
+// ============================================================
+// EXPORT PDF (lewat dialog Print bawaan browser — pilih "Save as PDF")
+// ============================================================
+function printHeaderHtml(sub){
+  return `<div class="print-hdr">
+    <div class="co">PT Japfa Comfeed Indonesia — IT Operations</div>
+    <h1>${sub}</h1>
+    <div class="meta">Dicetak: ${new Date().toLocaleString('id-ID')}</div>
+  </div>`;
+}
+function printSingleRecord(id){
+  var rec=getRecords().find(r=>r.id===id);
+  if(!rec)return;
+  var area=document.getElementById('printArea');
+  area.innerHTML=`<div class="print-doc">${printHeaderHtml('Laporan Benchmark Komputer Baru')}${buildRecordDetailHtml(rec)}</div>`;
+  closeView();
+  document.body.classList.add('printing-record');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing-record'),300);
+}
+function exportRekapPdf(){
+  var arr=getRecords();
+  if(!arr.length){showToast('Belum ada data untuk diexport',true);return;}
+  var rows=arr.map((r,i)=>`<tr>
+    <td>${i+1}</td><td>${r.id}</td><td>${r.date||'—'}</td><td>${r.pcname||'—'}</td>
+    <td>${r.divisi||'—'}</td><td>${r.tech||'—'}</td>
+    <td>${r.concl==='LULUS'?'Lulus':r.concl==='TINDAKLANJUT'?'Tindak Lanjut':r.concl==='GAGAL'?'Tidak Lulus':'—'}</td>
+  </tr>`).join('');
+  var area=document.getElementById('printArea');
+  area.innerHTML=`<div class="print-doc">${printHeaderHtml('Rekap Benchmark Komputer Baru')}
+    <table class="rekap-table">
+      <tr><th>#</th><th>ID</th><th>Tanggal</th><th>Nama PC</th><th>Divisi</th><th>Teknisi</th><th>Kesimpulan</th></tr>
+      ${rows}
+    </table>
+    <p style="font-size:10.5px;color:#718096;margin-top:10px">Total ${arr.length} unit tercatat.</p>
+  </div>`;
+  document.body.classList.add('printing-record');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing-record'),300);
+}
+
+// ============================================================
+// EXPORT EXCEL (.xlsx)
+// ============================================================
+function exportExcel(){
+  var arr=getRecords();
+  if(!arr.length){showToast('Belum ada data untuk diexport',true);return;}
+  if(typeof XLSX==='undefined'){showToast('Library Excel gagal dimuat — cek koneksi internet',true);return;}
+  var summary=arr.map(r=>{
+    var row={
+      'ID':r.id,'Tanggal':r.date,'Nama Teknisi':r.tech,'Tipe Device':r.type,
+      'Nama PC / Asset Tag':r.pcname,'Divisi':r.divisi,'Lokasi':r.lokasi,
+      'Merk/Model':r.spec.model,'Serial Number':r.spec.sn,'Processor':r.spec.cpu,'RAM':r.spec.ram,'Storage':r.spec.storage
+    };
+    SW_ITEMS_DEFAULT.forEach(sw=>{
+      var f=r.sw.find(s=>s.key===sw.key);
+      row[sw.name+' - Status']=f?(f.status==='OK'?'OK':f.status==='NOTOK'?'Not OK':f.status==='NA'?'N/A':''):'';
+    });
+    row['Kesimpulan']=r.concl==='LULUS'?'Lulus':r.concl==='TINDAKLANJUT'?'Perlu Tindak Lanjut':r.concl==='GAGAL'?'Tidak Lulus':'';
+    row['Catatan']=r.notes;
+    return row;
+  });
+  var hwDetail=[];
+  arr.forEach(r=>{
+    r.hw.forEach(h=>{
+      hwDetail.push({'ID':r.id,'Nama PC':r.pcname,'Komponen':findLabel(h.key,HW_ITEMS),'Status':h.status==='OK'?'OK':h.status==='NOTOK'?'Not OK':h.status==='NA'?'N/A':'','Catatan':h.note});
+    });
+  });
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(summary),'Ringkasan');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(hwDetail),'Detail Hardware');
+  XLSX.writeFile(wb,'benchmark_pc_'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+
+// ============================================================
+// EXPORT CSV
+// ============================================================
+function csvEsc(v){v=(v===undefined||v===null)?'':String(v);return '"'+v.replace(/"/g,'""')+'"';}
+function exportCsv(){
+  var arr=getRecords();
+  if(!arr.length){showToast('Belum ada data untuk diexport',true);return;}
+  var headers=['ID','Tanggal','Nama Teknisi','Tipe Device','Nama PC','Divisi','Lokasi','Merk/Model','Serial Number','CPU','RAM','Storage'];
+  var swKeys=SW_ITEMS_DEFAULT.map(s=>s.key);
+  headers=headers.concat(SW_ITEMS_DEFAULT.map(s=>s.name+' - Status'));
+  headers=headers.concat(['Kesimpulan','Catatan']);
+  var lines=[headers.map(csvEsc).join(',')];
+  arr.forEach(r=>{
+    var row=[r.id,r.date,r.tech,r.type,r.pcname,r.divisi,r.lokasi,r.spec.model,r.spec.sn,r.spec.cpu,r.spec.ram,r.spec.storage];
+    swKeys.forEach(k=>{
+      var f=r.sw.find(s=>s.key===k);
+      row.push(f?f.status:'');
+    });
+    row.push(r.concl,r.notes);
+    lines.push(row.map(csvEsc).join(','));
+  });
+  var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='benchmark_pc_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// MISC
+// ============================================================
+function showToast(msg,isErr){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=isErr?'var(--red)':'var(--gd)';
+  t.style.display='block';
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>t.style.display='none',2600);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  renderHwTable();
+  renderSwTable();
+  initSig();
+  renderHistCount();
+}
+init();
+</script>
+</body>
+</html>
